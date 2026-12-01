@@ -107,6 +107,7 @@ resource "scaleway_object_bucket_lock_configuration" "this" {
 
   bucket     = scaleway_object_bucket.this.name
   project_id = var.project_id
+  region     = var.region
 
   rule {
     default_retention {
@@ -123,6 +124,7 @@ resource "scaleway_object_bucket_policy" "this" {
   bucket     = scaleway_object_bucket.this.name
   policy     = jsonencode(var.policy)
   project_id = var.project_id
+  region     = var.region
 }
 
 resource "scaleway_object_bucket_server_side_encryption_configuration" "this" {
@@ -144,7 +146,7 @@ resource "scaleway_object_bucket_server_side_encryption_configuration" "this" {
 resource "scaleway_object_bucket_website_configuration" "this" {
   count = var.website_index != null ? 1 : 0
 
-  bucket     = scaleway_object_bucket.this.name
+  bucket     = scaleway_object_bucket.this.id
   project_id = var.project_id
 
   index_document {
